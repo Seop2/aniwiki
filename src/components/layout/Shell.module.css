@@ -32,5 +32,16 @@
   .hero {
     align-items: stretch;
     flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+  }
+  .hero :global(.eyebrow) {
+    display: none;
+  }
+  .logo {
+    font-size: 32px;
+  }
+  .divider {
+    margin: 16px 0;
   }
 }
