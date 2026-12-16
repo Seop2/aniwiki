@@ -70,6 +70,16 @@ function WatchFilter({
         )}
       </span>
       <div className={s.chips}>
+        <button
+          type="button"
+          className={`${s.chip} ${s.netflix}`}
+          aria-pressed={original}
+          disabled={searching}
+          onClick={() => onOriginalChange(!original)}
+        >
+          넷플릭스 오리지널
+        </button>
+        <i className={s.divider} aria-hidden />
         {PROVIDERS.map((p) => (
           <button
             key={p.key}
@@ -82,16 +92,6 @@ function WatchFilter({
             {p.label}
           </button>
         ))}
-        <i className={s.divider} aria-hidden />
-        <button
-          type="button"
-          className={`${s.chip} ${s.netflix}`}
-          aria-pressed={original}
-          disabled={searching}
-          onClick={() => onOriginalChange(!original)}
-        >
-          넷플릭스 오리지널
-        </button>
       </div>
     </div>
   );

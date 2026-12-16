@@ -24,7 +24,14 @@
 }
 
 @media (max-width: 640px) {
+  .cta {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+  }
+  .cta :global(.eyebrow) {
+    display: none;
+  }
   .cta strong {
-    font-size: 16px;
+    font-size: 14px;
   }
 }

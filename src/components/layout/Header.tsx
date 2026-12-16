@@ -33,11 +33,16 @@ export default function Header() {
             </Icon>
             <span className={s.label}>숨은 명작</span>
           </Link>
-          <button type="button" className="btn-outline" onClick={openTop10}>
+          <button
+            type="button"
+            className="btn-outline"
+            onClick={openTop10}
+            aria-label={`내 TOP 10 (${count}/${TOP10_MAX})`}
+          >
             <Icon>
               <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z" />
             </Icon>
-            내 TOP 10{" "}
+            <span className={s.top10Label}>내 TOP 10</span>{" "}
             <span className={s.count}>
               {count}/{TOP10_MAX}
             </span>
