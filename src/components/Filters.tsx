@@ -64,9 +64,9 @@ function WatchFilter({
   return (
     <div className="field">
       <span className="field-label">
-        볼 수 있는 곳
+        <span className={s.labelText}>볼 수 있는 곳</span>
         {searching && (
-          <span className={s.hint}> · 검색 결과에는 적용되지 않아요</span>
+          <span className={s.hint}>검색 결과에는 적용되지 않아요</span>
         )}
       </span>
       <div className={s.chips}>
