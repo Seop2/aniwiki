@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import type { MediaType } from "@/types";
 import Modal from "@/components/common/Modal";
 import { useAnimeDetail } from "@/hooks/useAnimeDetail";
-import { overviewSummary } from "@/lib/media";
-import { pageTitle } from "@/lib/site";
+import { detailMeta, pageTitle } from "@/lib/site";
 import { useUiStore } from "@/stores/ui";
 import DetailContent from "./DetailContent";
 
@@ -25,8 +24,9 @@ export default function DetailModal({
     preview?.type === type && preview.item.id === id ? preview.item : undefined;
 
   const { data } = useAnimeDetail({ type, id });
-  const title = (data ?? item)?.title;
-  const description = overviewSummary(data?.overview);
+  const meta = data && detailMeta(data);
+  const title = meta?.title ?? item?.title;
+  const description = meta?.description;
 
   useEffect(() => {
     if (!title) return;

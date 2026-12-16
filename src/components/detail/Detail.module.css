@@ -87,6 +87,35 @@
   border: 1px solid var(--border);
 }
 
+.similar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.similar li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.similar a {
+  color: inherit;
+  text-decoration: none;
+}
+.similar li:hover {
+  border-color: var(--accent);
+}
+.similar span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .tagline {
   margin: 0 0 6px;
   font-weight: 500;

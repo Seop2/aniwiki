@@ -50,8 +50,3 @@ export function normalize(raw: TmdbListItem, type: MediaType) {
     genreIds: raw.genre_ids ?? [],
   };
 }
-
-export const overviewSummary = (overview: string | null | undefined) =>
-  (overview && overview.length > 150
-    ? `${overview.slice(0, 150)}…`
-    : overview) || undefined;

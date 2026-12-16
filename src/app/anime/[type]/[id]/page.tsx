@@ -7,14 +7,20 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 import DetailPage from "@/components/detail/DetailPage";
-import { posterUrl } from "@/lib/catalog";
-import { overviewSummary } from "@/lib/media";
+import { ANIMATION_GENRE_ID, posterUrl } from "@/lib/catalog";
 import { detailPath, parseDetailParams } from "@/lib/paths";
 import { detailQueryKey } from "@/lib/queries";
-import { fetchAnimeDetail, TmdbError } from "@/server/tmdb";
+import { detailMeta, SITE_URL } from "@/lib/site";
+import {
+  fetchAnimeDetail,
+  fetchRecommendations,
+  TmdbError,
+} from "@/server/tmdb";
 
 export const revalidate = 600;
 export const generateStaticParams = async () => [];
+
+const SIMILAR_MAX = 8;
 
 const load = cache(async (rawType: string, rawId: string) => {
   const params = parseDetailParams(rawType, rawId);
@@ -32,8 +38,7 @@ export async function generateMetadata({
 }: PageProps<"/anime/[type]/[id]">): Promise<Metadata> {
   const { type: rawType, id: rawId } = await params;
   const { type, id, data } = await load(rawType, rawId);
-  const title = data.title;
-  const description = overviewSummary(data.overview);
+  const { title, description } = detailMeta(data);
   const image =
     posterUrl(data.backdrop, "w780") ?? posterUrl(data.poster, "w500");
   const images = image ? [{ url: image, alt: data.title }] : undefined;
@@ -62,13 +67,43 @@ export default async function Page({
 }: PageProps<"/anime/[type]/[id]">) {
   const { type: rawType, id: rawId } = await params;
   const { type, id, data } = await load(rawType, rawId);
+  const similar = await fetchRecommendations({ type, id })
+    .then((items) =>
+      items
+        .filter((item) => item.genreIds.includes(ANIMATION_GENRE_ID))
+        .slice(0, SIMILAR_MAX),
+    )
+    .catch(() => []);
 
   const queryClient = new QueryClient();
   queryClient.setQueryData(detailQueryKey(type, id), data);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": type === "movie" ? "Movie" : "TVSeries",
+    name: data.title,
+    alternateName:
+      data.originalTitle && data.originalTitle !== data.title
+        ? data.originalTitle
+        : undefined,
+    url: SITE_URL + detailPath(type, id),
+    image: posterUrl(data.poster, "w500") ?? undefined,
+    datePublished: data.date ?? undefined,
+    genre: data.genres,
+    description: data.overview || undefined,
+    numberOfSeasons: data.seasons ?? undefined,
+    numberOfEpisodes: data.episodes ?? undefined,
+  };
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <DetailPage type={type} id={id} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <DetailPage type={type} id={id} similar={similar} />
     </HydrationBoundary>
   );
 }

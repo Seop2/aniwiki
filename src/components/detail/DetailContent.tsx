@@ -188,7 +188,7 @@ function DetailBody({ data, title }: { data: AnimeDetail; title: string }) {
       )}
 
       <section className="detail-section">
-        <h3>시청 가능 플랫폼</h3>
+        <h3>한국에서 볼 수 있는 곳</h3>
         <Providers providers={data.providers} />
         <a
           className={s.link}
