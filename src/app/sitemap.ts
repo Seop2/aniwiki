@@ -15,9 +15,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       `작품 주소 없이 sitemap.xml을 만듭니다 (${(e as Error).message})`,
     );
   }
-  const lastModified = new Date();
-  return [...STATIC_PATHS, ...anime].map((p) => ({
-    url: `${SITE_URL}${p}`,
-    lastModified,
-  }));
+  return [...STATIC_PATHS, ...anime].map((p) => ({ url: `${SITE_URL}${p}` }));
 }
