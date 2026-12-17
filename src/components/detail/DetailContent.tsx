@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import type { AnimeDetail, AnimeSummary, MediaType } from "@/types";
 import Poster from "@/components/common/Poster";
 import { useAnimeDetail } from "@/hooks/useAnimeDetail";
-import { posterUrl } from "@/lib/catalog";
+import { genreKeyOf, genreLabel, posterUrl } from "@/lib/catalog";
+import { homePath } from "@/lib/paths";
 import { TOP10_MAX } from "@/lib/share";
 import { useInTop10, useTop10Store } from "@/stores/top10";
 import Trailer from "./Trailer";
@@ -138,9 +140,29 @@ function DetailHead({
         )}
         {!!data?.genres.length && (
           <ul className={s.genres}>
-            {data.genres.map((g) => (
-              <li key={g}>{g}</li>
-            ))}
+            {data.genres.map((g) => {
+              const genre = genreKeyOf(type, g.id);
+              return (
+                <li key={g.id}>
+                  {genre ? (
+                    <Link
+                      href={homePath({
+                        type,
+                        sort: "rating",
+                        q: "",
+                        original: false,
+                        origin: "",
+                        genre,
+                      })}
+                    >
+                      {genreLabel(type, g)}
+                    </Link>
+                  ) : (
+                    g.name
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
         {!!data?.networks.length && (

@@ -23,6 +23,12 @@
   color: var(--accent-text);
 }
 
+.genre {
+  margin-top: 12px;
+  border-color: var(--accent);
+  font-size: 13px;
+}
+
 @media (max-width: 640px) {
   .cta {
     margin-bottom: 16px;

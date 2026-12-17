@@ -2,11 +2,18 @@ import "server-only";
 import type {
   AnimePage,
   DetailParams,
+  GenreKey,
   ListParams,
   MediaType,
   ProviderKey,
 } from "@/types";
-import { ANIMATION_GENRE_ID, ORIGINS, PROVIDERS, SORTS } from "@/lib/catalog";
+import {
+  ANIMATION_GENRE_ID,
+  GENRES,
+  ORIGINS,
+  PROVIDERS,
+  SORTS,
+} from "@/lib/catalog";
 import { normalize, type TmdbListItem } from "@/lib/media";
 import {
   isNetflixOriginal,
@@ -59,7 +66,7 @@ interface TmdbDetail extends TmdbListItem {
   overview: string;
   tagline: string;
   homepage: string;
-  genres?: { name: string }[];
+  genres?: { id: number; name: string }[];
   number_of_seasons?: number;
   number_of_episodes?: number;
   status: string;
@@ -155,6 +162,11 @@ function providerParams(keys: ProviderKey[]) {
   return watchParams(ids, "flatrate|free|ads");
 }
 
+function genreParam(type: MediaType, genre: GenreKey | "") {
+  const id = genre && GENRES[genre].ids[type];
+  return id ? `${ANIMATION_GENRE_ID},${id}` : ANIMATION_GENRE_ID;
+}
+
 export async function fetchAnimePage({
   type,
   sort,
@@ -162,6 +174,7 @@ export async function fetchAnimePage({
   page,
   providers = [],
   origin = "",
+  genre = "",
 }: ListParams): Promise<AnimePage> {
   const data = query
     ? await tmdbGet(`/search/${type}`, { query, page })
@@ -170,6 +183,7 @@ export async function fetchAnimePage({
         ...SORTS[sort].params(type),
         ...providerParams(providers),
         with_origin_country: origin ? ORIGINS[origin].countries : undefined,
+        with_genres: genreParam(type, genre),
       });
 
   const results = query
@@ -284,7 +298,7 @@ export async function fetchAnimeDetail({ type, id }: DetailParams) {
     overview: raw.overview,
     tagline: raw.tagline,
     homepage: raw.homepage,
-    genres: (raw.genres ?? []).map((g) => g.name),
+    genres: raw.genres ?? [],
     seasons: raw.number_of_seasons,
     episodes: raw.number_of_episodes,
     status: type === "tv" ? (TV_STATUS[raw.status] ?? raw.status) : null,

@@ -1,16 +1,17 @@
-import type { ORIGINS, PROVIDERS, SORTS } from "./lib/catalog";
+import type { GENRES, ORIGINS, PROVIDERS, SORTS } from "./lib/catalog";
 import type { MEDIA, normalize } from "./lib/media";
 import type { fetchAnimeDetail } from "./server/tmdb";
 
 export type MediaType = keyof typeof MEDIA;
 export type SortKey = keyof typeof SORTS;
 export type OriginKey = keyof typeof ORIGINS;
+export type GenreKey = keyof typeof GENRES;
 export type ProviderKey = (typeof PROVIDERS)[number]["key"];
 
 export type AnimeItem = ReturnType<typeof normalize>;
 export type AnimeDetail = Awaited<ReturnType<typeof fetchAnimeDetail>>;
 export type AnimeSummary = Omit<AnimeItem, "genreIds">;
-export type NetflixOriginal = AnimeSummary & { type: MediaType };
+export type NetflixOriginal = AnimeItem & { type: MediaType };
 
 export interface HomeParams {
   type: MediaType;
@@ -18,6 +19,7 @@ export interface HomeParams {
   q: string;
   original: boolean;
   origin: OriginKey | "";
+  genre: GenreKey | "";
 }
 
 export interface DetailParams {
@@ -32,6 +34,7 @@ export interface ListParams {
   page: number;
   providers?: ProviderKey[];
   origin?: OriginKey | "";
+  genre?: GenreKey | "";
 }
 
 export interface AnimePage {

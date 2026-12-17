@@ -1,4 +1,10 @@
-import type { MediaType, OriginKey, ProviderKey, SortKey } from "@/types";
+import type {
+  GenreKey,
+  MediaType,
+  OriginKey,
+  ProviderKey,
+  SortKey,
+} from "@/types";
 
 const MINUTE = 60 * 1000;
 
@@ -21,4 +27,5 @@ export const listQueryKey = (
   sort: SortKey,
   providers: ProviderKey[],
   origin: OriginKey | "" = "",
-) => ["anime", type, query ? { query } : { sort, providers, origin }];
+  genre: GenreKey | "" = "",
+) => ["anime", type, query ? { query } : { sort, providers, origin, genre }];

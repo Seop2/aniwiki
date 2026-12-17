@@ -7,7 +7,7 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 import DetailPage from "@/components/detail/DetailPage";
-import { ANIMATION_GENRE_ID, posterUrl } from "@/lib/catalog";
+import { ANIMATION_GENRE_ID, genreLabel, posterUrl } from "@/lib/catalog";
 import { detailPath, parseDetailParams } from "@/lib/paths";
 import { detailQueryKey } from "@/lib/queries";
 import { detailMeta, SITE_URL } from "@/lib/site";
@@ -89,7 +89,7 @@ export default async function Page({
     url: SITE_URL + detailPath(type, id),
     image: posterUrl(data.poster, "w500") ?? undefined,
     datePublished: data.date ?? undefined,
-    genre: data.genres,
+    genre: data.genres.map((g) => genreLabel(type, g)),
     description: data.overview || undefined,
     numberOfSeasons: data.seasons ?? undefined,
     numberOfEpisodes: data.episodes ?? undefined,

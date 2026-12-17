@@ -31,12 +31,13 @@ export const fetchAnimePage = ({
   page,
   providers = [],
   origin = "",
+  genre = "",
 }: ListParams) =>
   getJson<AnimePage>(
     "/api/anime",
     query
       ? { type, query, page }
-      : { type, sort, page, providers: providers.join(","), origin },
+      : { type, sort, page, providers: providers.join(","), origin, genre },
   );
 
 export const fetchRecommendations = ({

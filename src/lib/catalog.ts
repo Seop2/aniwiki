@@ -25,6 +25,39 @@ export const ORIGINS = {
   { label: string; countries: string; langs: string[] }
 >;
 
+export const GENRES = {
+  action: { label: "액션", ids: { tv: 10759, movie: 28 } },
+  adventure: { label: "모험", ids: { tv: null, movie: 12 } },
+  fantasy: { label: "판타지/SF", ids: { tv: 10765, movie: 14 } },
+  sf: { label: "SF", ids: { tv: null, movie: 878 } },
+  comedy: { label: "코미디", ids: { tv: 35, movie: 35 } },
+  drama: { label: "드라마", ids: { tv: 18, movie: 18 } },
+  romance: { label: "로맨스", ids: { tv: null, movie: 10749 } },
+  mystery: { label: "미스터리", ids: { tv: 9648, movie: 9648 } },
+  crime: { label: "범죄", ids: { tv: 80, movie: 80 } },
+  thriller: { label: "스릴러", ids: { tv: null, movie: 53 } },
+  family: { label: "가족", ids: { tv: 10751, movie: 10751 } },
+  kids: { label: "키즈", ids: { tv: 10762, movie: null } },
+  music: { label: "음악", ids: { tv: null, movie: 10402 } },
+  war: { label: "전쟁", ids: { tv: 10768, movie: 10752 } },
+} satisfies Record<
+  string,
+  { label: string; ids: Record<MediaType, number | null> }
+>;
+
+export const genreKeyOf = (type: MediaType, genreId: number) =>
+  (Object.keys(GENRES) as (keyof typeof GENRES)[]).find(
+    (key) => GENRES[key].ids[type] === genreId,
+  );
+
+export const genreLabel = (
+  type: MediaType,
+  genre: { id: number; name: string },
+) => {
+  const key = genreKeyOf(type, genre.id);
+  return key ? GENRES[key].label : genre.name;
+};
+
 export const posterUrl = (path: string | null | undefined, size = "w92") =>
   path ? `https://image.tmdb.org/t/p/${size}${path}` : null;
 

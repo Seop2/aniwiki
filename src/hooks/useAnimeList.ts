@@ -1,6 +1,7 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import type {
   AnimeSummary,
+  GenreKey,
   MediaType,
   NetflixOriginal,
   OriginKey,
@@ -8,7 +9,7 @@ import type {
   SortKey,
 } from "@/types";
 import { fetchAnimePage, fetchNetflixOriginals } from "@/lib/apiClient";
-import { ORIGINS, SORTS, today } from "@/lib/catalog";
+import { GENRES, ORIGINS, SORTS, today } from "@/lib/catalog";
 import { listQueryKey, STALE_TIME } from "@/lib/queries";
 
 const ORIGINAL_MIN_VOTES = 200;
@@ -18,8 +19,11 @@ function originalItems(
   type: MediaType,
   sort: SortKey,
   origin: OriginKey | "",
+  genre: GenreKey | "",
 ) {
   let items = list.filter((x) => x.type === type);
+  const genreId = genre && GENRES[genre].ids[type];
+  if (genreId) items = items.filter((x) => x.genreIds.includes(genreId));
   if (origin)
     items = items.filter((x) =>
       (ORIGINS[origin].langs as string[]).includes(x.originalLanguage),
@@ -38,6 +42,7 @@ export function useAnimeList({
   providers = [],
   original = false,
   origin = "",
+  genre = "",
 }: {
   type: MediaType;
   sort: SortKey;
@@ -45,13 +50,22 @@ export function useAnimeList({
   providers?: ProviderKey[];
   original?: boolean;
   origin?: OriginKey | "";
+  genre?: GenreKey | "";
 }) {
   const useOriginals = original && !query;
 
   const result = useInfiniteQuery({
-    queryKey: listQueryKey(type, query, sort, providers, origin),
+    queryKey: listQueryKey(type, query, sort, providers, origin, genre),
     queryFn: ({ pageParam }) =>
-      fetchAnimePage({ type, sort, query, providers, origin, page: pageParam }),
+      fetchAnimePage({
+        type,
+        sort,
+        query,
+        providers,
+        origin,
+        genre,
+        page: pageParam,
+      }),
     initialPageParam: 1,
     getNextPageParam: (last) =>
       last.page < last.totalPages ? last.page + 1 : undefined,
@@ -68,7 +82,7 @@ export function useAnimeList({
 
   if (useOriginals) {
     const items = originals.data
-      ? originalItems(originals.data, type, sort, origin)
+      ? originalItems(originals.data, type, sort, origin, genre)
       : [];
     return {
       items,

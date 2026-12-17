@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import type { HomeParams, ProviderKey } from "@/types";
 import { useAnimeList } from "@/hooks/useAnimeList";
 import { usePersistedIds } from "@/hooks/useSeen";
-import { MEDIA, ORIGINS, PROVIDERS, SORTS } from "@/lib/catalog";
+import { GENRES, MEDIA, ORIGINS, PROVIDERS, SORTS } from "@/lib/catalog";
 import { homePath, parseHomeParams } from "@/lib/paths";
 import { useUiStore } from "@/stores/ui";
 import Filters from "./Filters";
@@ -25,7 +25,7 @@ export default function Home() {
   const last = useRef<HomeParams>(null);
   if (pathname === "/" || !last.current)
     last.current = parseHomeParams(searchParams);
-  const { type, sort, q, original, origin } = last.current;
+  const { type, sort, q, original, origin, genre } = last.current;
 
   const setFilter = (next: Partial<HomeParams>) =>
     window.history.replaceState(
@@ -40,6 +40,7 @@ export default function Home() {
     providers,
     original,
     origin,
+    genre,
   });
 
   const watchLabel = original
@@ -51,6 +52,7 @@ export default function Home() {
     ? `“${q}” 검색 결과`
     : [
         MEDIA[type].label,
+        genre && GENRES[genre].label,
         origin && ORIGINS[origin].label,
         SORTS[sort].label,
         watchLabel,
@@ -78,6 +80,18 @@ export default function Home() {
         onOriginalChange={(value) => setFilter({ original: value })}
         searching={Boolean(q)}
       />
+
+      {genre && !q && (
+        <button
+          type="button"
+          className={`btn-outline ${s.genre}`}
+          onClick={() => setFilter({ genre: "" })}
+          aria-label={`장르 ${GENRES[genre].label} 해제`}
+        >
+          장르: {GENRES[genre].label}
+          <span aria-hidden>✕</span>
+        </button>
+      )}
 
       <div className="list-head">
         <h2>{heading}</h2>

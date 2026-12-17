@@ -81,10 +81,26 @@
   list-style: none;
 }
 .genres li {
-  padding: 3px 8px;
   font-size: 12px;
   background: var(--surface-2);
   border: 1px solid var(--border);
+}
+.genres li > * {
+  display: block;
+  padding: 3px 8px;
+}
+.genres li:not(:has(a)) {
+  padding: 3px 8px;
+}
+.genres a {
+  color: inherit;
+  text-decoration: none;
+}
+.genres li:has(a):hover {
+  border-color: var(--accent);
+}
+.genres a:hover {
+  color: var(--accent-text);
 }
 
 .similar {

@@ -50,10 +50,7 @@ async function originals(type: MediaType): Promise<NetflixOriginal[]> {
   );
   return list
     .filter((_, i) => isNetflixOriginal(details[i]))
-    .map((r) => {
-      const { genreIds, ...item } = normalize(r, type);
-      return { type, ...item };
-    });
+    .map((r) => ({ type, ...normalize(r, type) }));
 }
 
 export async function buildNetflixOriginals() {

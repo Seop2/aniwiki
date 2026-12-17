@@ -24,7 +24,8 @@ export async function generateMetadata({
 }
 
 export default async function Page({ searchParams }: PageProps<"/">) {
-  const { type, sort, q, original, origin } = await homeParams(searchParams);
+  const { type, sort, q, original, origin, genre } =
+    await homeParams(searchParams);
 
   //서버 QueryClient 생성
   const queryClient = new QueryClient();
@@ -38,10 +39,11 @@ export default async function Page({ searchParams }: PageProps<"/">) {
         query: q,
         page: 1,
         origin,
+        genre,
       });
 
       //임시 캐시에 저장
-      queryClient.setQueryData(listQueryKey(type, q, sort, [], origin), {
+      queryClient.setQueryData(listQueryKey(type, q, sort, [], origin, genre), {
         pages: [page],
         pageParams: [1],
       });
