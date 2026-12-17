@@ -167,24 +167,31 @@ function genreParam(type: MediaType, genre: GenreKey | "") {
   return id ? `${ANIMATION_GENRE_ID},${id}` : ANIMATION_GENRE_ID;
 }
 
-export async function fetchAnimePage({
-  type,
-  sort,
-  query,
-  page,
-  providers = [],
-  origin = "",
-  genre = "",
-}: ListParams): Promise<AnimePage> {
+export async function fetchAnimePage(
+  {
+    type,
+    sort,
+    query,
+    page,
+    providers = [],
+    origin = "",
+    genre = "",
+  }: ListParams,
+  options?: { revalidate?: number },
+): Promise<AnimePage> {
   const data = query
-    ? await tmdbGet(`/search/${type}`, { query, page })
-    : await discoverAnime(type, {
-        page,
-        ...SORTS[sort].params(type),
-        ...providerParams(providers),
-        with_origin_country: origin ? ORIGINS[origin].countries : undefined,
-        with_genres: genreParam(type, genre),
-      });
+    ? await tmdbGet(`/search/${type}`, { query, page }, options)
+    : await discoverAnime(
+        type,
+        {
+          page,
+          ...SORTS[sort].params(type),
+          ...providerParams(providers),
+          with_origin_country: origin ? ORIGINS[origin].countries : undefined,
+          with_genres: genreParam(type, genre),
+        },
+        options,
+      );
 
   const results = query
     ? data.results.filter((r) => r.genre_ids?.includes(ANIMATION_GENRE_ID))

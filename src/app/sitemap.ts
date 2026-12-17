@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { SITE_URL } from "@/lib/site";
 import { animePaths } from "@/server/sitemapPaths";
 
@@ -11,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     anime = await animePaths();
   } catch (e) {
+    if (process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw e;
     console.warn(
       `작품 주소 없이 sitemap.xml을 만듭니다 (${(e as Error).message})`,
     );
