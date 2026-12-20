@@ -27,7 +27,8 @@ ANIWIKI는 TMDB 데이터를 한국 기준으로 다시 걸러서 이런 질문�
 - **작품 상세**: 줄거리 · PV 영상 · 한국 시청처 · 비슷한 작품. 앱 안에서는 모달로 열고, 주소로 바로 들어오면 서버에서 그린 페이지로 보여 줍니다. 검색 결과 제목 · 설명에 평점과 볼 수 있는 OTT를 넣고(`lib/site.ts`의 `detailMeta`), 구조화 데이터(JSON-LD)를 붙여 작품명 검색에 걸리게 했습니다.
 - **숨은 명작 찾기**: 본 유명작을 고르면 그 작품들의 TMDB 추천을 합산해서, 평점은 높지만 덜 알려진 작품 20편을 추천합니다.
 - **나만의 인생 애니 TOP 10**: 담고, 순서를 바꾸고, 이미지(Canvas) · 링크 · 카카오톡 · X로 공유합니다.
-- 다크 모드, 모바일 레이아웃, 사이트맵 · canonical 같은 SEO 설정.
+- 다크 모드, 모바일 레이아웃, 사이트맵 · canonical · 홈 JSON-LD(WebSite · Organization) 같은 SEO 설정.
+- 보안 헤더(`next.config.ts`): nosniff · X-Frame-Options · Referrer-Policy · Permissions-Policy. CSP는 아직 Report-Only로 위반만 기록합니다.
 
 ## 기술 스택과 선택 이유
 

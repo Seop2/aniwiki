@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { AnimeDetail } from "@/types";
 import { PROVIDERS } from "./catalog";
 
@@ -7,6 +8,34 @@ export const SITE_URL = `https://www.${SITE_HOST}`;
 const TITLE_SUFFIX = " - ANIWIKI";
 export const TITLE_TEMPLATE = `%s${TITLE_SUFFIX}`;
 export const pageTitle = (title: string) => title + TITLE_SUFFIX;
+
+export const SITE_TITLE = "ANIWIKI - 애니메이션 랭킹 · 평점 · 인기순";
+export const SITE_DESCRIPTION =
+  "평점 · 인기 · 최신순으로 TV 시리즈와 극장판 애니메이션 랭킹을 한눈에 확인하세요.";
+export const OG_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "ANIWIKI — 애니메이션 랭킹, 한눈에.",
+};
+
+const OG_TITLE = "ANIWIKI — 애니메이션 랭킹";
+
+/**
+ * 페이지가 openGraph를 지정하면 레이아웃 값을 통째로 덮어쓰므로, og:url만 바꿀 때도 이 값을 펼쳐서 쓴다.
+ * 제목은 absolute: 페이지에서 쓰면 레이아웃 템플릿(" - ANIWIKI")이 한 번 더 붙기 때문이다.
+ */
+export const SITE_OPEN_GRAPH = {
+  type: "website",
+  siteName: "ANIWIKI",
+  locale: "ko_KR",
+  title: { absolute: OG_TITLE },
+  description: SITE_DESCRIPTION,
+  images: [OG_IMAGE],
+} satisfies Metadata["openGraph"];
+
+/** 레이아웃용: 하위 페이지의 og:title에 " - ANIWIKI"를 붙인다. */
+export const OG_TITLE_TEMPLATE = { default: OG_TITLE, template: TITLE_TEMPLATE };
 
 const WATCH_GROUPS = ["구독", "무료", "광고 포함 무료"];
 const DESCRIPTION_MAX = 160;

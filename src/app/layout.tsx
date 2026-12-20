@@ -6,30 +6,25 @@ import type { Metadata, Viewport } from "next";
 import PageAnalytics from "@/components/layout/PageAnalytics";
 import Shell from "@/components/layout/Shell";
 import { DARK } from "@/lib/colors";
-import { SITE_URL, TITLE_TEMPLATE } from "@/lib/site";
+import {
+  OG_IMAGE,
+  OG_TITLE_TEMPLATE,
+  SITE_DESCRIPTION,
+  SITE_OPEN_GRAPH,
+  SITE_TITLE,
+  SITE_URL,
+  TITLE_TEMPLATE,
+} from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 import Providers from "./providers";
-
-const DESCRIPTION =
-  "평점 · 인기 · 최신순으로 TV 시리즈와 극장판 애니메이션 랭킹을 한눈에 확인하세요.";
-const OG_TITLE = {
-  default: "ANIWIKI — 애니메이션 랭킹",
-  template: TITLE_TEMPLATE,
-};
-const OG_IMAGE = {
-  url: "/og-image.png",
-  width: 1200,
-  height: 630,
-  alt: "ANIWIKI — 애니메이션 랭킹, 한눈에.",
-};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ANIWIKI - 애니메이션 랭킹 · 평점 · 인기순",
+    default: SITE_TITLE,
     template: TITLE_TEMPLATE,
   },
-  description: DESCRIPTION,
+  description: SITE_DESCRIPTION,
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
@@ -42,18 +37,11 @@ export const metadata: Metadata = {
       "naver-site-verification": "f9f68ac304b4c61ce300efb720548d4ef2c3e44f",
     },
   },
-  openGraph: {
-    type: "website",
-    siteName: "ANIWIKI",
-    locale: "ko_KR",
-    title: OG_TITLE,
-    description: DESCRIPTION,
-    images: [OG_IMAGE],
-  },
+  openGraph: { ...SITE_OPEN_GRAPH, title: OG_TITLE_TEMPLATE },
   twitter: {
     card: "summary_large_image",
-    title: OG_TITLE,
-    description: DESCRIPTION,
+    title: OG_TITLE_TEMPLATE,
+    description: SITE_DESCRIPTION,
     images: [OG_IMAGE.url],
   },
 };
